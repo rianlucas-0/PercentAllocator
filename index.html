@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio de Investimentos</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Percent Allocator</h1>
+        </header>
+
+        <div class="card">
+            <h2>Configurar</h2>
+            <div class="form-group">
+                <label for="totalInvestment">Valor total do aporte (R$)</label>
+                <input type="number" id="totalInvestment" placeholder="Ex: 1000">
+            </div>
+            <button id="updateTotalBtn" class="btn-primary">Atualizar Valor Total</button>
+        </div>
+
+        <div class="card">
+            <h2>Adicionar Ativo</h2>
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="assetName">Nome do Ativo</label>
+                    <input type="text" id="assetName" placeholder="Ex: Renda Fixa, Ações">
+                </div>
+                <div class="form-group">
+                    <label for="assetPercentage">Porcentagem (%)</label>
+                    <input type="number" id="assetPercentage" placeholder="Ex: 30">
+                </div>
+            </div>
+            <button id="addAssetBtn" class="btn-primary">Adicionar Ativo</button>
+        </div>
+
+        <div class="card">
+            <h2>Meus Ativos</h2>
+            <div id="assetsTableContainer">
+                <table id="assetsTable">
+                    <thead>
+                        <tr>
+                            <th>Ativo</th>
+                            <th>Porcentagem</th>
+                            <th>Valor (R$)</th>
+                            <th>Ações</th>
+                        </tr>
+                    </thead>
+                    <tbody id="assetsTableBody">
+                        <!-- Os ativos serão inseridos aqui dinamicamente -->
+                    </tbody>
+                </table>
+                <div id="emptyState" class="empty-state">
+                    <p>Nenhum ativo adicionado ainda. Adicione seu primeiro ativo acima.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>Resumo do Portfolio</h2>
+            <div class="portfolio-summary">
+                <div class="summary-card">
+                    <h3>Valor Total</h3>
+                    <div class="value" id="totalValue">R$ 0,00</div>
+                </div>
+                <div class="summary-card">
+                    <h3>Total Alocado</h3>
+                    <div class="value" id="totalAllocated">0%</div>
+                </div>
+                <div class="summary-card">
+                    <h3>Restante</h3>
+                    <div class="value" id="remainingPercentage">100%</div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
